@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrated Federal Solutions | Government Support Services</title>
+<meta name="description" content="Integrated Federal Solutions delivers dependable, mission-driven support services, supplies, and operational solutions to federal, state, and local government agencies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0C1B33;--nmid:#1A3A5C;--nlt:#234B73;
+  --gold:#C8A96E;--glt:#E2C98A;--gxlt:#FAF5EC;
+  --white:#FFFFFF;--off:#F4F7FB;--text:#1E2D3D;
+  --muted:#6B7E94;--bdr:#DDE4EF;--lbdr:#EEEEEE;
+  --disp:'Bebas Neue',sans-serif;--body:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--text);background:var(--white);line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:70px;
+  background:rgba(12,27,51,.97);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(200,169,110,.15);
+  display:flex;align-items:center;padding:0 2.5rem;gap:1.5rem}
+.nav-logo{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.nav-name{font-family:var(--disp);font-size:17px;letter-spacing:1.5px;color:var(--white);line-height:1}
+.nav-links{display:flex;align-items:center;gap:1.6rem;list-style:none;margin-left:auto}
+.nav-links a{font-size:13px;font-weight:500;color:rgba(255,255,255,.72);letter-spacing:.3px;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--navy)!important;padding:8px 20px;
+  border-radius:3px;font-weight:700!important;font-size:13px!important;transition:background .2s!important}
+.nav-cta:hover{background:var(--glt)!important}
+.ham{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;margin-left:auto;padding:4px}
+.ham span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px;transition:.3s}
+.mmenu{display:none;position:fixed;top:70px;left:0;right:0;background:var(--navy);
+  border-bottom:1px solid rgba(255,255,255,.06);padding:1.5rem 2.5rem 2rem;
+  z-index:998;flex-direction:column;gap:1.1rem}
+.mmenu.open{display:flex}
+.mmenu a{color:rgba(255,255,255,.75);font-size:15px;font-weight:500}
+.mmenu a:hover{color:var(--gold)}
+
+/* ── HERO ── */
+.hero{position:relative;background:var(--navy);
+  background-image:url('https://images.stockcake.com/public/3/2/e/32e653e8-7aed-423a-8941-64338fd40da4_large/corporate-strategy-meeting-stockcake.jpg');
+  background-size:cover;background-position:center 35%;
+  padding-top:70px;overflow:hidden;min-height:100vh;display:flex;flex-direction:column}
+.hero::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(105deg,rgba(12,27,51,.96) 0%,rgba(12,27,51,.85) 40%,rgba(12,27,51,.55) 100%);
+  z-index:1}
+.hero-grid{position:absolute;inset:0;pointer-events:none;z-index:2;
+  background-image:linear-gradient(rgba(200,169,110,.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(200,169,110,.03) 1px,transparent 1px);
+  background-size:68px 68px}
+.hero-glow{position:absolute;z-index:2;width:700px;height:700px;
+  background:radial-gradient(circle,rgba(35,75,115,.65) 0%,transparent 70%);
+  top:-200px;left:-200px;pointer-events:none}
+.hero-inner{position:relative;z-index:3;max-width:600px;margin:0;padding:64px 2.5rem 48px 3rem;flex:1}
+.hero-eyebrow{font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.25rem}
+.hero h1{font-family:var(--disp);font-size:clamp(48px,7.5vw,110px);line-height:.92;
+  letter-spacing:2px;color:var(--white);margin-bottom:1rem}
+.hero h1 em{color:var(--gold);font-style:normal;display:block}
+.hero-sub-hed{font-family:var(--disp);font-size:clamp(18px,2.5vw,28px);letter-spacing:1.5px;
+  color:rgba(255,255,255,.45);margin-bottom:1.5rem}
+.hero-p{font-size:16px;font-weight:300;color:rgba(255,255,255,.55);max-width:580px;
+  line-height:1.75;margin-bottom:2.25rem}
+.hero-btns{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn-gold{display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:var(--navy);
+  padding:13px 28px;border-radius:3px;font-weight:700;font-size:14px;letter-spacing:.3px;transition:all .2s}
+.btn-gold:hover{background:var(--glt);transform:translateY(-1px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:7px;background:transparent;color:var(--white);
+  padding:13px 28px;border-radius:3px;border:1px solid rgba(255,255,255,.22);
+  font-weight:500;font-size:14px;transition:all .2s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+.hero-stats{position:relative;z-index:3;background:rgba(12,27,51,.65);backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.08);
+  display:flex;padding:1.25rem 2.5rem;gap:3rem;flex-wrap:wrap;justify-content:center}
+.hstat-val{font-family:var(--disp);font-size:26px;color:var(--white);letter-spacing:1px;line-height:1.1}
+.hstat-lbl{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  color:rgba(255,255,255,.32);margin-top:2px}
+
+/* ── SHARED ── */
+section{padding:88px 0}
+.container{max-width:1200px;margin:0 auto;padding:0 2.5rem}
+.sec-label{font-size:10px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.75rem}
+.sec-title{font-family:var(--disp);font-size:clamp(34px,5vw,56px);color:var(--navy);
+  letter-spacing:1px;line-height:1.05;margin-bottom:1.25rem}
+.sec-title.lt{color:var(--white)}
+.sec-sub{font-size:16px;color:var(--muted);max-width:620px;line-height:1.75}
+.sec-sub.lt{color:rgba(255,255,255,.5)}
+hr.gold{border:none;border-top:2px solid var(--gold);width:56px;margin:1rem 0 1.5rem}
+
+/* ── ABOUT ── */
+.about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about-text p{font-size:15.5px;color:var(--muted);line-height:1.85;margin-bottom:1.25rem}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:1.5rem}
+.val{display:flex;align-items:center;gap:9px;background:var(--off);border:1px solid var(--bdr);
+  padding:10px 14px;border-radius:6px;font-size:13px;font-weight:600;color:var(--navy)}
+.val-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0}
+.about-card{background:var(--navy);border-radius:12px;padding:2.5rem;position:relative;overflow:hidden}
+.about-card::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(140deg,rgba(200,169,110,.09) 0%,transparent 55%)}
+.about-card-hed{font-family:var(--disp);font-size:44px;letter-spacing:1px;color:var(--gold);
+  line-height:1.1;margin-bottom:1.25rem;position:relative}
+.about-card-p{font-size:14px;color:rgba(255,255,255,.62);line-height:1.85;position:relative}
+.about-cap-btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);
+  color:var(--navy);padding:11px 22px;border-radius:3px;font-weight:700;
+  font-size:13px;margin-top:1.5rem;transition:all .2s}
+.about-cap-btn:hover{background:var(--glt);transform:translateY(-1px)}
+
+/* ── SERVICES ── */
+.services{background:var(--navy);position:relative;overflow:hidden}
+.services::before{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(200,169,110,.025) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(200,169,110,.025) 1px,transparent 1px);
+  background-size:48px 48px}
+.svc-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:3.5rem;align-items:end}
+.svc-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:2rem}
+.svc-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.svc-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+  border-radius:10px;padding:2rem;transition:all .2s;cursor:default}
+.svc-card:hover{background:rgba(255,255,255,.09);border-color:rgba(200,169,110,.3);
+  transform:translateY(-2px)}
+.svc-card-div{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.6rem}
+.svc-card h3{font-family:var(--disp);font-size:26px;color:var(--white);
+  letter-spacing:.5px;margin-bottom:.75rem}
+.svc-card p{font-size:13.5px;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:1.25rem}
+.svc-list{list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+.svc-tag{background:rgba(200,169,110,.1);border:1px solid rgba(200,169,110,.2);
+  color:rgba(255,255,255,.7);padding:3px 11px;border-radius:100px;font-size:11.5px;font-weight:500}
+.svc-mini-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:9px;padding:1.5rem;transition:all .2s}
+.svc-mini-card:hover{background:rgba(255,255,255,.07);border-color:rgba(200,169,110,.2)}
+.svc-mini-ico{font-size:22px;margin-bottom:.75rem}
+.svc-mini-card h4{font-size:14px;font-weight:600;color:var(--white);margin-bottom:.4rem}
+.svc-mini-card p{font-size:12.5px;color:rgba(255,255,255,.42);line-height:1.6}
+
+/* ── CALLOUT ── */
+.callout{position:relative;min-height:360px;overflow:hidden;
+  display:flex;align-items:center;background:var(--nmid)}
+.callout-img{position:absolute;inset:0}
+.callout-img img{width:100%;height:100%;object-fit:cover;
+  object-position:center 40%;filter:brightness(.28) saturate(.7)}
+.callout-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 2.5rem;
+  display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center}
+.callout-text .sec-label{margin-bottom:.5rem}
+.callout-text h2{font-family:var(--disp);font-size:clamp(32px,4vw,50px);color:var(--white);
+  letter-spacing:1px;line-height:1.1;margin-bottom:1rem}
+.callout-text p{font-size:15px;color:rgba(255,255,255,.6);max-width:560px;line-height:1.75}
+
+/* ── WHO WE SERVE ── */
+.who{background:var(--off)}
+.who-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:3rem}
+.who-card{background:var(--white);border:1px solid var(--bdr);border-radius:10px;
+  padding:2rem;transition:all .2s}
+.who-card:hover{border-color:var(--gold);box-shadow:0 6px 24px rgba(200,169,110,.1);
+  transform:translateY(-2px)}
+.who-ico{width:48px;height:48px;background:linear-gradient(135deg,var(--navy),var(--nmid));
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:1.25rem}
+.who-card h4{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:.6rem}
+.who-card p{font-size:13.5px;color:var(--muted);line-height:1.7}
+
+/* ── CONTRACTING INFO ── */
+.contracting{background:var(--white)}
+.contracting-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.company-info{background:var(--off);border-radius:10px;padding:2rem;border:1px solid var(--bdr)}
+.ci-row{display:flex;justify-content:space-between;align-items:flex-start;
+  padding:.75rem 0;border-bottom:1px solid var(--bdr)}
+.ci-row:last-child{border-bottom:none}
+.ci-label{font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--muted);padding-right:.5rem}
+.ci-val{font-size:13.5px;font-weight:600;color:var(--navy);text-align:right}
+.ci-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(59,109,17,.1);
+  border:1px solid rgba(59,109,17,.25);color:#3B6D11;padding:2px 10px;
+  border-radius:100px;font-size:10.5px;font-weight:700}
+.naics-section{margin-top:0}
+.naics-div{background:var(--white);border:1px solid var(--bdr);border-radius:10px;
+  overflow:hidden;margin-bottom:1rem}
+.naics-div-head{background:var(--navy);padding:.8rem 1.25rem;display:flex;align-items:center;gap:10px}
+.naics-letter{width:28px;height:28px;background:var(--gold);border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--disp);font-size:14px;color:var(--navy)}
+.naics-div-title{font-size:12px;font-weight:600;color:var(--white);letter-spacing:.3px}
+.naics-row{display:flex;align-items:flex-start;gap:1rem;
+  padding:.7rem 1.25rem;border-bottom:1px solid var(--bdr)}
+.naics-row:last-child{border-bottom:none}
+.naics-code{font-family:var(--disp);font-size:19px;color:var(--gold);
+  letter-spacing:1px;min-width:54px;line-height:1.2}
+.naics-name{font-size:12.5px;color:var(--muted);line-height:1.5;padding-top:2px}
+.cap-cta{margin-top:1.75rem;background:var(--navy);border-radius:10px;padding:1.75rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.cap-cta-text h4{font-size:16px;font-weight:600;color:var(--white);margin-bottom:.3rem}
+.cap-cta-text p{font-size:13px;color:rgba(255,255,255,.5);line-height:1.6}
+
+/* ── CONTACT ── */
+.contact{background:var(--navy);position:relative;overflow:hidden}
+.contact::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(200,169,110,.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(200,169,110,.03) 1px,transparent 1px);
+  background-size:56px 56px}
+.contact-bg-txt{position:absolute;right:-2rem;bottom:-3rem;
+  font-family:var(--disp);font-size:200px;letter-spacing:6px;
+  color:rgba(255,255,255,.018);pointer-events:none;user-select:none;line-height:1}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;
+  align-items:start;position:relative;z-index:2}
+.contact-left h2{font-family:var(--disp);font-size:clamp(34px,5vw,52px);
+  color:var(--white);letter-spacing:1px;line-height:1.1;margin-bottom:1rem}
+.contact-left p{font-size:15px;color:rgba(255,255,255,.48);line-height:1.8;margin-bottom:1.75rem}
+.contact-detail{display:flex;align-items:center;gap:11px;margin-bottom:.9rem}
+.cdet-ico{width:32px;height:32px;background:rgba(200,169,110,.12);border-radius:7px;
+  display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:14px;flex-shrink:0}
+.cdet-val{font-size:14px;color:rgba(255,255,255,.65)}
+.contact-social{display:flex;gap:.75rem;margin-top:1.5rem}
+.social-btn{width:36px;height:36px;border-radius:7px;border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);
+  font-size:16px;transition:all .2s}
+.social-btn:hover{border-color:var(--gold);color:var(--gold)}
+.form-group{margin-bottom:.85rem}
+.form-group label{display:block;font-size:10px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:6px}
+.form-group input,.form-group textarea,.form-group select{
+  width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:5px;padding:10px 14px;color:var(--white);
+  font-family:var(--body);font-size:14px;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gold)}
+.form-group textarea{resize:vertical;min-height:88px}
+.form-group select option{background:var(--navy);color:var(--white)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.form-submit{width:100%;background:var(--gold);color:var(--navy);border:none;
+  padding:13px;border-radius:5px;font-family:var(--body);font-size:15px;font-weight:700;
+  cursor:pointer;transition:all .2s;margin-top:.35rem;letter-spacing:.3px}
+.form-submit:hover{background:var(--glt);transform:translateY(-1px)}
+.form-success{display:none;text-align:center;padding:2rem;color:var(--gold);
+  font-size:16px;font-weight:600}
+
+/* ── FOOTER ── */
+footer{background:#070F1D;padding:56px 0 26px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.25rem;margin-bottom:2.75rem}
+.footer-desc{font-size:13px;color:rgba(255,255,255,.28);line-height:1.8;
+  margin-top:.75rem;max-width:240px}
+.footer-col h5{font-size:10px;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:.5rem}
+.footer-col a{font-size:13px;color:rgba(255,255,255,.33);transition:color .2s}
+.footer-col a:hover{color:var(--white)}
+.footer-bot{display:flex;align-items:center;justify-content:space-between;
+  padding-top:1.75rem;border-top:1px solid rgba(255,255,255,.05);flex-wrap:wrap;gap:.75rem}
+.footer-copy{font-size:12px;color:rgba(255,255,255,.2)}
+.footer-sam{display:flex;align-items:center;gap:7px;font-size:11px;color:rgba(255,255,255,.24)}
+.ftag{background:rgba(200,169,110,.14);color:var(--gold);padding:2px 9px;
+  border-radius:3px;font-weight:700;font-size:10px;letter-spacing:1px}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1000px){
+  .nav-links{display:none}.ham{display:flex}
+  .about-grid,.contracting-grid,.contact-grid,.svc-intro{grid-template-columns:1fr;gap:2rem}
+  .who-grid{grid-template-columns:1fr 1fr}
+  .svc-cards{grid-template-columns:1fr}
+  .svc-mini{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+  .callout-inner{grid-template-columns:1fr}
+  .cap-cta{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:600px){
+  section{padding:64px 0}
+  .hero-inner{padding:48px 1.5rem 36px}
+  .hero-btns{flex-direction:column}
+  .who-grid{grid-template-columns:1fr}
+  .svc-mini{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .footer-bot{flex-direction:column;align-items:flex-start}
+  .hero-stats{gap:1.5rem;padding:1.25rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mmenu" id="mmenu">
+  <a href="#about" onclick="closeM()">About</a>
+  <a href="#services" onclick="closeM()">Our Services</a>
+  <a href="#who" onclick="closeM()">Who We Serve</a>
+  <a href="#contracting" onclick="closeM()">Contracting Info</a>
+  <a href="#contact" onclick="closeM()">Contact Us</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg width="40" height="40" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="44" height="44" rx="6" fill="#0C1B33"/>
+      <rect x=".6" y=".6" width="42.8" height="42.8" rx="5.5" stroke="#C8A96E" stroke-width=".6" stroke-opacity=".35"/>
+      <path d="M22 5 L38 11 L38 26 Q38 37 22 42 Q6 37 6 26 L6 11 Z" fill="#1A3A5C" stroke="#C8A96E" stroke-width="1.2"/>
+      <polygon points="22,13 23.8,17.7 28.7,17.8 24.7,20.9 26.1,25.7 22,22.8 17.9,25.7 19.3,20.9 15.3,17.8 20.2,17.7" fill="#C8A96E"/>
+      <circle cx="16" cy="34" r="1.5" fill="#C8A96E" opacity=".55"/>
+      <circle cx="22" cy="34" r="1.5" fill="#C8A96E"/>
+      <circle cx="28" cy="34" r="1.5" fill="#C8A96E" opacity=".55"/>
+    </svg>
+    <div class="nav-name">INTEGRATED FEDERAL SOLUTIONS</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Our Services</a></li>
+    <li><a href="#who">Who We Serve</a></li>
+    <li><a href="#contracting">Contracting Info</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <button class="ham" onclick="toggleM()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Serving Federal, State, &amp; Local Government Customers</div>
+    <h1>INTEGRATED<em>FEDERAL<br>SOLUTIONS</em></h1>
+    <div class="hero-sub-hed">Defense, Civilian, &amp; Government Agencies</div>
+    <p class="hero-p">Where Operational Excellence and Mission-Driven Support Converge. IFS delivers dependable professional services, supplies, and solutions that keep government agencies running at their best.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-gold">Our Services &#8594;</a>
+      <a href="#contact" class="btn-ghost">Contact Us</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><div class="hstat-val">2</div><div class="hstat-lbl">Service Divisions</div></div>
+    <div><div class="hstat-val">13+</div><div class="hstat-lbl">NAICS Codes</div></div>
+    <div><div class="hstat-val">Fed &middot; State &middot; Local</div><div class="hstat-lbl">Agency Reach</div></div>
+    <div><div class="hstat-val">SAM.gov &#10003;</div><div class="hstat-lbl">Registered &amp; Active</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="sec-label">About IFS</p>
+        <h2 class="sec-title">Built for Government.<br>Focused on Mission.</h2>
+        <hr class="gold">
+        <p>Integrated Federal Solutions (IFS) is a professional services and government support firm headquartered in the Dallas-Fort Worth Metroplex. We deliver project management, administrative, operational, and mission support solutions to federal, state, and local agencies across the United States.</p>
+        <p>Our approach is simple: bring the same accountability, structure, and professionalism to every government engagement regardless of scope or size. From day-to-day administrative coordination to complex operational program support, IFS is built to scale with the needs of any agency.</p>
+        <div class="vals">
+          <div class="val"><span class="val-dot"></span>Professionalism</div>
+          <div class="val"><span class="val-dot"></span>Accountability</div>
+          <div class="val"><span class="val-dot"></span>Responsiveness</div>
+          <div class="val"><span class="val-dot"></span>Innovation</div>
+          <div class="val"><span class="val-dot"></span>Operational Excellence</div>
+          <div class="val"><span class="val-dot"></span>Mission Focus</div>
+        </div>
+        <a href="#contact" class="about-cap-btn">Request Capability Statement &#8594;</a>
+      </div>
+      <div class="reveal reveal-d1">
+        <div class="about-card">
+          <div class="about-card-hed">Making Government Work Better.</div>
+          <p class="about-card-p">IFS exists to give government agencies exactly what they need: the services, supplies, and operational support that keep missions moving forward. We bring discipline and accountability to every engagement, at every scale.</p>
+        </div>
+        <div style="background:var(--off);border:1px solid var(--bdr);border-radius:10px;padding:1.5rem;margin-top:1rem">
+          <p style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem">Our Mission</p>
+          <p style="font-size:14px;color:var(--text);line-height:1.75;font-style:italic">"Integrated Federal Solutions is committed to delivering dependable, efficient, and mission-driven support &mdash; providing the services, supplies, and solutions government agencies need to operate at their best."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container" style="position:relative;z-index:2">
+    <div class="svc-intro">
+      <div class="reveal">
+        <p class="sec-label">Core Capabilities</p>
+        <h2 class="sec-title lt">Tailored Solutions<br>for Government Clients</h2>
+      </div>
+      <div class="reveal reveal-d1">
+        <p class="sec-sub lt">Two specialized service divisions covering the full spectrum of government operational needs &mdash; from program administration to facilities, supplies, and construction support.</p>
+      </div>
+    </div>
+    <div class="svc-cards">
+      <div class="svc-card reveal">
+        <div class="svc-card-div">Division A</div>
+        <h3>Program, Project &amp; Administrative Solutions</h3>
+        <p>Comprehensive administrative and operational support that keeps agencies running efficiently &mdash; from executive assistance and records management to logistics coordination and staff augmentation.</p>
+        <ul class="svc-list">
+          <li><span class="svc-tag">Project &amp; Program Management</span></li>
+          <li><span class="svc-tag">Administrative Support</span></li>
+          <li><span class="svc-tag">Executive Assistance</span></li>
+          <li><span class="svc-tag">Records Management</span></li>
+          <li><span class="svc-tag">Contract Administration</span></li>
+          <li><span class="svc-tag">Data Reporting &amp; Tracking</span></li>
+          <li><span class="svc-tag">Staff Augmentation</span></li>
+          <li><span class="svc-tag">Logistics Coordination</span></li>
+          <li><span class="svc-tag">Office Operations Management</span></li>
+          <li><span class="svc-tag">Customer &amp; Front Office Support</span></li>
+        </ul>
+      </div>
+      <div class="svc-card reveal reveal-d1">
+        <div class="svc-card-div">Division B</div>
+        <h3>Facilities &amp; Government Support Services</h3>
+        <p>Mission-critical facilities management, construction support, industrial supplies, and government support services tailored to the operational needs of agencies at every scale.</p>
+        <ul class="svc-list">
+          <li><span class="svc-tag">Facilities Support Services</span></li>
+          <li><span class="svc-tag">Janitorial &amp; Cleaning</span></li>
+          <li><span class="svc-tag">Mission Support Services</span></li>
+          <li><span class="svc-tag">Vendor &amp; Contractor Coordination</span></li>
+          <li><span class="svc-tag">Industrial Supplies</span></li>
+          <li><span class="svc-tag">Construction Support</span></li>
+          <li><span class="svc-tag">Compliance &amp; Process Support</span></li>
+          <li><span class="svc-tag">Community &amp; Public Service</span></li>
+          <li><span class="svc-tag">Specialty Trade Contracting</span></li>
+          <li><span class="svc-tag">Service Equipment &amp; Supplies</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="svc-mini">
+      <div class="svc-mini-card reveal"><div class="svc-mini-ico">&#128203;</div><h4>Program Management</h4><p>End-to-end program support across planning, execution, and reporting.</p></div>
+      <div class="svc-mini-card reveal reveal-d1"><div class="svc-mini-ico">&#128197;</div><h4>Operational Coordination</h4><p>Scheduling, tracking, and cross-functional coordination for agency operations.</p></div>
+      <div class="svc-mini-card reveal reveal-d2"><div class="svc-mini-ico">&#127963;</div><h4>Facilities &amp; Supplies</h4><p>Industrial supplies, equipment, and facility management for government sites.</p></div>
+      <div class="svc-mini-card reveal reveal-d3"><div class="svc-mini-ico">&#128101;</div><h4>Staff Augmentation</h4><p>Scalable workforce solutions to meet surge demands and capability gaps.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CALLOUT -->
+<section class="callout">
+  <div class="callout-img">
+    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1400&q=80" alt="IFS team" loading="lazy">
+  </div>
+  <div class="callout-inner container">
+    <div class="callout-text">
+      <p class="sec-label">Why Choose IFS</p>
+      <h2>Accountability and operational discipline on every engagement.</h2>
+      <p>IFS is not just another contractor. We are a dedicated operational partner built for the pace, complexity, and accountability that government work demands. Responsive by design. Scalable by nature.</p>
+    </div>
+    <a href="#contact" class="btn-gold" style="flex-shrink:0">Get In Touch &#8594;</a>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section class="who" id="who">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:.25rem">
+      <p class="sec-label">Who We Serve</p>
+      <h2 class="sec-title">Serving Public Sector Clients<br>at Every Level</h2>
+      <p class="sec-sub">By understanding the unique challenges and requirements of each client, IFS provides strategic support and sustainable operational execution.</p>
+    </div>
+    <div class="who-grid">
+      <div class="who-card reveal">
+        <div class="who-ico">&#127968;</div>
+        <h4>Federal Civilian Agencies</h4>
+        <p>Supporting civilian agencies across the federal government with program management, administrative operations, and mission-critical support services.</p>
+      </div>
+      <div class="who-card reveal reveal-d1">
+        <div class="who-ico">&#11088;</div>
+        <h4>Department of Defense</h4>
+        <p>Delivering reliable operational and administrative support to DoD components and defense agencies requiring responsive, scalable service delivery.</p>
+      </div>
+      <div class="who-card reveal reveal-d2">
+        <div class="who-ico">&#127758;</div>
+        <h4>State &amp; Local Government</h4>
+        <p>Providing flexible support services, supplies, and operational coordination to state and local government organizations at every scale.</p>
+      </div>
+      <div class="who-card reveal reveal-d3">
+        <div class="who-ico">&#128101;</div>
+        <h4>Teaming &amp; Prime Partners</h4>
+        <p>Actively pursuing teaming arrangements and subcontracting opportunities with prime contractors and other small businesses supporting government clients.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTRACTING INFORMATION + NAICS -->
+<section class="contracting" id="contracting">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:2.5rem">
+      <p class="sec-label">Contracting Information</p>
+      <h2 class="sec-title">Small Business Status &amp; NAICS Codes</h2>
+      <p class="sec-sub">IFS is a registered SAM.gov government contractor. Below is our company profile and NAICS code coverage for contracting officers and procurement teams.</p>
+    </div>
+    <div class="contracting-grid">
+      <div class="reveal">
+        <h3 style="font-family:var(--disp);font-size:22px;color:var(--navy);letter-spacing:.5px;margin-bottom:1.25rem">Company Profile</h3>
+        <div class="company-info">
+          <div class="ci-row"><span class="ci-label">Legal Business Name</span><span class="ci-val">Integrated Federal Solutions</span></div>
+          <div class="ci-row"><span class="ci-label">Business Type</span><span class="ci-val">Government Contractor</span></div>
+          <div class="ci-row"><span class="ci-label">SAM.gov Status</span><span class="ci-val"><span class="ci-badge">&#9679; Registered &amp; Active</span></span></div>
+          <div class="ci-row"><span class="ci-label">Unique Entity ID (UEI)</span><span class="ci-val">[On File &mdash; Contact Us]</span></div>
+          <div class="ci-row"><span class="ci-label">CAGE Code</span><span class="ci-val">[On File &mdash; Contact Us]</span></div>
+          <div class="ci-row"><span class="ci-label">Primary NAICS Code</span><span class="ci-val">541611</span></div>
+          <div class="ci-row"><span class="ci-label">Agency Reach</span><span class="ci-val">Federal &middot; State &middot; Local</span></div>
+          <div class="ci-row"><span class="ci-label">State of Incorporation</span><span class="ci-val">Wyoming (Foreign: Texas)</span></div>
+        </div>
+        <div class="cap-cta">
+          <div class="cap-cta-text">
+            <h4>Download Our Capability Statement</h4>
+            <p>Request our full capability statement including NAICS codes, past performance, and service descriptions.</p>
+          </div>
+          <a href="#contact" class="btn-gold" style="flex-shrink:0;white-space:nowrap;font-size:13px">Request Now &#8594;</a>
+        </div>
+      </div>
+      <div class="naics-section reveal reveal-d1">
+        <h3 style="font-family:var(--disp);font-size:22px;color:var(--navy);letter-spacing:.5px;margin-bottom:1.25rem">NAICS Codes</h3>
+        <div class="naics-div">
+          <div class="naics-div-head">
+            <div class="naics-letter">A</div>
+            <span class="naics-div-title">Division A &mdash; Program, Project &amp; Administrative Solutions</span>
+          </div>
+          <div class="naics-row"><div class="naics-code">541611</div><div class="naics-name">Administrative Management &amp; General Management Consulting Services <em style="color:var(--gold);font-size:11px">(Primary)</em></div></div>
+          <div class="naics-row"><div class="naics-code">541618</div><div class="naics-name">Other Management Consulting Services</div></div>
+          <div class="naics-row"><div class="naics-code">561110</div><div class="naics-name">Office Administrative Services</div></div>
+          <div class="naics-row"><div class="naics-code">541512</div><div class="naics-name">Computer Systems Design Services</div></div>
+          <div class="naics-row"><div class="naics-code">541519</div><div class="naics-name">Other Computer Related Services</div></div>
+          <div class="naics-row"><div class="naics-code">541690</div><div class="naics-name">Other Scientific &amp; Technical Consulting Services</div></div>
+        </div>
+        <div class="naics-div">
+          <div class="naics-div-head">
+            <div class="naics-letter">B</div>
+            <span class="naics-div-title">Division B &mdash; Facilities &amp; Government Support Services</span>
+          </div>
+          <div class="naics-row"><div class="naics-code">561210</div><div class="naics-name">Facilities Support Services</div></div>
+          <div class="naics-row"><div class="naics-code">561720</div><div class="naics-name">Janitorial Services</div></div>
+          <div class="naics-row"><div class="naics-code">236220</div><div class="naics-name">Commercial &amp; Institutional Building Construction</div></div>
+          <div class="naics-row"><div class="naics-code">238990</div><div class="naics-name">All Other Specialty Trade Contractors</div></div>
+          <div class="naics-row"><div class="naics-code">561990</div><div class="naics-name">All Other Support Services</div></div>
+          <div class="naics-row"><div class="naics-code">423850</div><div class="naics-name">Service Establishment Equipment &amp; Supplies Merchant Wholesalers</div></div>
+          <div class="naics-row"><div class="naics-code">423840</div><div class="naics-name">Industrial Supplies Merchant Wholesalers</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-bg-txt">IFS</div>
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="sec-label">Get In Touch</p>
+        <h2 class="contact-left h2">Let's Work Together</h2>
+        <p class="contact-left p">Whether you're a contracting officer, agency looking for operational support, or a potential teaming partner &mdash; we'd love to connect. Reach out to discuss how IFS can support your mission or to request our capability statement.</p>
+        <div class="contact-detail">
+          <div class="cdet-ico">&#9993;</div>
+          <div class="cdet-val">info@integratedfederalsolutions.com</div>
+        </div>
+        <div class="contact-social">
+          <a class="social-btn" href="#" aria-label="LinkedIn" title="LinkedIn">in</a>
+        </div>
+      </div>
+      <div class="reveal reveal-d1">
+        <form id="cForm" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="Jane" required></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith" required></div>
+          </div>
+          <div class="form-group"><label>Agency / Organization</label><input type="text" placeholder="Department of ..." required></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="jane.smith@agency.gov" required></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>State</label>
+              <select>
+                <option value="">Select state...</option>
+                <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
+                <option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
+                <option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+                <option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option>
+                <option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option>
+                <option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+                <option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option>
+                <option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option>
+                <option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+                <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option>
+                <option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option>
+                <option>Vermont</option><option>Virginia</option><option>Washington</option><option>Washington D.C.</option>
+                <option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Inquiry Type</label>
+              <select>
+                <option value="">Select...</option>
+                <option>Capability Statement</option>
+                <option>Teaming / Partnership</option>
+                <option>Contract Opportunity</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your agency's needs or how IFS can support your mission..."></textarea></div>
+          <button type="submit" class="form-submit">Send Message &#8594;</button>
+        </form>
+        <div class="form-success" id="fSuccess">&#10003; Message received. We'll be in touch within one business day.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="nav-logo">
+          <svg width="36" height="36" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="44" height="44" rx="6" fill="#0C1B33"/>
+            <path d="M22 5 L38 11 L38 26 Q38 37 22 42 Q6 37 6 26 L6 11 Z" fill="#1A3A5C" stroke="#C8A96E" stroke-width="1.2"/>
+            <polygon points="22,13 23.8,17.7 28.7,17.8 24.7,20.9 26.1,25.7 22,22.8 17.9,25.7 19.3,20.9 15.3,17.8 20.2,17.7" fill="#C8A96E"/>
+            <circle cx="22" cy="34" r="1.5" fill="#C8A96E"/>
+          </svg>
+          <span class="nav-name" style="font-size:14px">INTEGRATED FEDERAL SOLUTIONS</span>
+        </div>
+        <p class="footer-desc">Delivering dependable, mission-driven support services and supplies to government agencies at every level. Dallas-Fort Worth Metroplex.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Program Management</a></li>
+          <li><a href="#services">Administrative Support</a></li>
+          <li><a href="#services">Staff Augmentation</a></li>
+          <li><a href="#services">Facilities Services</a></li>
+          <li><a href="#services">Industrial Supplies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">About IFS</a></li>
+          <li><a href="#who">Who We Serve</a></li>
+          <li><a href="#contracting">Contracting Info</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#contact">Teaming Opportunities</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contracting</h5>
+        <ul>
+          <li><a href="#contracting">NAICS Codes</a></li>
+          <li><a href="#contact">Capability Statement</a></li>
+          <li><a href="#contracting">SAM.gov Profile</a></li>
+          <li><a href="#contact">Teaming &amp; Partnerships</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <p class="footer-copy">&copy; 2025 Integrated Federal Solutions. All rights reserved.</p>
+      <div class="footer-sam">
+        <span class="ftag">SAM.gov</span> Registered Government Contractor &nbsp;|&nbsp;
+        <span class="ftag">Federal &middot; State &middot; Local</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleM(){document.getElementById("mmenu").classList.toggle("open")}
+function closeM(){document.getElementById("mmenu").classList.remove("open")}
+window.addEventListener("scroll",()=>{
+  document.querySelector("nav").style.background=
+    window.scrollY>60?"rgba(12,27,51,.99)":"rgba(12,27,51,.97)"
+})
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");obs.unobserve(e.target)}})
+},{threshold:.1})
+document.querySelectorAll(".reveal").forEach(el=>obs.observe(el))
+function submitForm(e){
+  e.preventDefault()
+  document.getElementById("cForm").style.display="none"
+  document.getElementById("fSuccess").style.display="block"
+}
+</script>
+</body>
+</html>
